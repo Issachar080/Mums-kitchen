@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — Mom's Kitchen</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-utensils"></i> Mom's Kitchen</h1>
+            </div>
+            <nav id="nav-menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="index.html#reservation" class="btn-book">Book Table</a></li>
+                </ul>
+            </nav>
+            <div class="cart-info" style="pointer-events: none;">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Banner -->
+        <section class="hero about-hero" style="height: 200px;">
+            <div class="container about-hero-content">
+                <h2>Checkout</h2>
+            </div>
+        </section>
+
+        <!-- Checkout Section -->
+        <section class="checkout-section">
+            <div class="container">
+                <!-- Standard Checkout View -->
+                <div id="checkout-main-view" class="checkout-grid">
+                    
+                    <!-- Form Side -->
+                    <div class="checkout-forms">
+                        <form id="checkout-form">
+                            <!-- Shipping Card -->
+                            <div class="checkout-card">
+                                <h3><span class="step-badge">1</span> Delivery Details</h3>
+                                <div class="form-row">
+                                    <div class="form-group-checkout">
+                                        <label for="checkout-name">Full Name</label>
+                                        <input type="text" id="checkout-name" required placeholder="John Doe">
+                                        <span class="error-msg" id="err-name">Full Name is required</span>
+                                    </div>
+                                    <div class="form-group-checkout">
+                                        <label for="checkout-phone">Phone Number</label>
+                                        <input type="tel" id="checkout-phone" required placeholder="08012345678">
+                                        <span class="error-msg" id="err-phone">Valid phone number is required</span>
+                                    </div>
+                                </div>
+                                <div class="form-group-checkout">
+                                    <label for="checkout-email">Email Address</label>
+                                    <input type="email" id="checkout-email" required placeholder="john@example.com">
+                                    <span class="error-msg" id="err-email">Valid email address is required</span>
+                                </div>
+                                <div class="form-group-checkout">
+                                    <label for="checkout-address">Delivery Address</label>
+                                    <input type="text" id="checkout-address" required placeholder="12, Allen Avenue, Ikeja, Lagos">
+                                    <span class="error-msg" id="err-address">Delivery Address is required</span>
+                                </div>
+                            </div>
+
+                            <!-- Payment Selection Card -->
+                            <div class="checkout-card">
+                                <h3><span class="step-badge">2</span> Payment Method</h3>
+                                
+                                <div class="payment-tabs">
+                                    <!-- Card Tab -->
+                                    <div class="payment-tab-btn active" data-method="card">
+                                        <i class="far fa-credit-card fa-lg"></i>
+                                        <span>Debit/Credit Card</span>
+                                    </div>
+                                    <!-- OPay Tab -->
+                                    <div class="payment-tab-btn" data-method="opay">
+                                        <span style="background:#00b970; color:white; padding: 2px 6px; border-radius: 4px; font-weight:800; font-size:0.8rem; font-family:sans-serif; letter-spacing:-0.5px;">OPay</span>
+                                        <span>OPay Wallet</span>
+                                    </div>
+                                    <!-- PalmPay Tab -->
+                                    <div class="payment-tab-btn" data-method="palmpay">
+                                        <span style="background:linear-gradient(135deg, #7b2cbf, #ff007f); color:white; padding: 2px 6px; border-radius: 4px; font-weight:800; font-size:0.8rem; font-family:sans-serif; letter-spacing:-0.5px;">PalmPay</span>
+                                        <span>PalmPay Wallet</span>
+                                    </div>
+                                </div>
+
+                                <!-- Card Form Content -->
+                                <div id="form-card" class="payment-form-content active">
+                                    <div class="card-brands">
+                                        <i class="fab fa-cc-visa active" title="Visa"></i>
+                                        <i class="fab fa-cc-mastercard active" title="Mastercard"></i>
+                                        <i class="fab fa-cc-discover" title="Discover"></i>
+                                    </div>
+                                    <div class="form-group-checkout">
+                                        <label for="card-holder">Cardholder Name</label>
+                                        <input type="text" id="card-holder" placeholder="JOHN DOE">
+                                        <span class="error-msg" id="err-card-holder">Cardholder name is required</span>
+                                    </div>
+                                    <div class="form-group-checkout">
+                                        <label for="card-number">Card Number</label>
+                                        <input type="text" id="card-number" placeholder="4111 2222 3333 4444" maxlength="19">
+                                        <span class="error-msg" id="err-card-number">Please enter a valid card number</span>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group-checkout">
+                                            <label for="card-expiry">Expiry Date</label>
+                                            <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5">
+                                            <span class="error-msg" id="err-card-expiry">Invalid expiry date</span>
+                                        </div>
+                                        <div class="form-group-checkout">
+                                            <label for="card-cvv">CVV</label>
+                                            <input type="password" id="card-cvv" placeholder="123" maxlength="3">
+                                            <span class="error-msg" id="err-card-cvv">Required (3 digits)</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group-checkout">
+                                        <label for="card-pin">Card PIN (Required for authorization)</label>
+                                        <input type="password" id="card-pin" placeholder="••••" maxlength="4" style="letter-spacing: 0.5em; text-align: center;">
+                                        <span class="error-msg" id="err-card-pin">4-digit PIN is required</span>
+                                    </div>
+                                </div>
+
+                                <!-- OPay Form Content -->
+                                <div id="form-opay" class="payment-form-content">
+                                    <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">
+                                        Pay securely using your OPay account number. You will receive an OTP code to verify your transaction.
+                                    </p>
+                                    <div class="form-group-checkout">
+                                        <label for="opay-phone">OPay Account / Phone Number</label>
+                                        <input type="tel" id="opay-phone" placeholder="08012345678" maxlength="11">
+                                        <span class="error-msg" id="err-opay-phone">Please enter a valid 11-digit OPay account number</span>
+                                    </div>
+                                </div>
+
+                                <!-- PalmPay Form Content -->
+                                <div id="form-palmpay" class="payment-form-content">
+                                    <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">
+                                        Pay securely using your PalmPay account number. You will receive an OTP code to verify your transaction.
+                                    </p>
+                                    <div class="form-group-checkout">
+                                        <label for="palmpay-phone">PalmPay Account / Phone Number</label>
+                                        <input type="tel" id="palmpay-phone" placeholder="09012345678" maxlength="11">
+                                        <span class="error-msg" id="err-palmpay-phone">Please enter a valid 11-digit PalmPay account number</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit Action Button -->
+                            <button type="submit" class="btn-pay-action" id="btn-pay-now">
+                                <i class="fas fa-lock"></i> Pay $0.00
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Summary Side -->
+                    <div class="checkout-summary">
+                        <div class="checkout-card" style="position: sticky; top: 100px;">
+                            <h3>Order Summary</h3>
+                            
+                            <!-- Cart Items List inside checkout -->
+                            <div class="summary-items-list" id="checkout-summary-items">
+                                <!-- Loaded dynamically via JS -->
+                            </div>
+
+                            <!-- Calculations breakdown -->
+                            <div class="summary-price-breakdown">
+                                <div class="summary-breakdown-row">
+                                    <span>Subtotal</span>
+                                    <span id="checkout-subtotal">$0.00</span>
+                                </div>
+                                <div class="summary-breakdown-row">
+                                    <span>Delivery Fee</span>
+                                    <span id="checkout-delivery">$5.00</span>
+                                </div>
+                                <div class="summary-breakdown-row total-row">
+                                    <span>Total</span>
+                                    <span id="checkout-total-usd">$0.00</span>
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Naira Conversion Banner -->
+                            <div class="naira-conversion-banner">
+                                <i class="fas fa-exchange-alt"></i>
+                                <div>
+                                    <span style="font-weight:700;">Naira Conversion: </span>
+                                    <span id="checkout-total-ngn">₦0.00</span>
+                                    <div style="font-size:0.75rem; color:#15803d; margin-top:2px; font-weight:normal;">
+                                        Converted at current rate of 1 USD = ₦1,500.00
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Receipt / Success View -->
+                <div id="checkout-success-view" class="success-screen-container">
+                    <div class="success-card">
+                        <div class="success-icon-container">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h2>Order Placed Successfully!</h2>
+                        <span class="success-ref" id="receipt-ref">REF: MK-123456789</span>
+                        <p style="color: #666; margin-bottom: 2rem;">
+                            Thank you for your order! Your payment was verified, and your meals are being cooked with love.
+                        </p>
+                        
+                        <!-- Receipt Details -->
+                        <div class="receipt-box">
+                            <div class="receipt-title">Transaction Details</div>
+                            <div class="receipt-row">
+                                <span>Customer Name:</span>
+                                <strong id="receipt-name">John Doe</strong>
+                            </div>
+                            <div class="receipt-row">
+                                <span>Phone Number:</span>
+                                <strong id="receipt-phone">08012345678</strong>
+                            </div>
+                            <div class="receipt-row">
+                                <span>Delivery Address:</span>
+                                <strong id="receipt-address">Lagos, Nigeria</strong>
+                            </div>
+                            <div class="receipt-row">
+                                <span>Payment Method:</span>
+                                <strong id="receipt-method">Card Payment</strong>
+                            </div>
+                            <div class="receipt-row receipt-total">
+                                <span>Total Paid:</span>
+                                <strong id="receipt-total">$0.00 / ₦0.00</strong>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="success-actions">
+                            <a href="menu.html" class="btn-order" style="padding: 0.8rem 2rem; font-size: 1rem; margin:0;">Order More</a>
+                            <a href="index.html" class="btn-secondary">Go Home</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Payment Processing Spinner Overlay -->
+    <div id="payment-loader" class="payment-loader-overlay">
+        <div class="payment-spinner"></div>
+        <p id="payment-loader-text">Connecting to payment gateway...</p>
+        <p class="payment-loader-subtext">Please do not refresh this page or close your browser.</p>
+    </div>
+
+    <!-- OTP Simulation Modal Dialog -->
+    <div id="otp-modal" class="checkout-modal">
+        <div class="checkout-modal-content">
+            <button class="checkout-modal-close" id="btn-close-otp">&times;</button>
+            <div id="otp-header-logo">
+                <!-- Swapped dynamically in script.js -->
+            </div>
+            <h4 id="otp-modal-title">Enter Verification OTP</h4>
+            <p id="otp-modal-desc">
+                We sent a 6-digit confirmation OTP to your mobile wallet. Enter the code below to authorize the transaction.
+            </p>
+            
+            <div class="otp-inputs">
+                <input type="text" class="otp-field" maxlength="1" oninput="moveOtpFocus(this, 1)" onkeydown="checkOtpBackspace(event, this, 1)">
+                <input type="text" class="otp-field" maxlength="1" oninput="moveOtpFocus(this, 2)" onkeydown="checkOtpBackspace(event, this, 2)">
+                <input type="text" class="otp-field" maxlength="1" oninput="moveOtpFocus(this, 3)" onkeydown="checkOtpBackspace(event, this, 3)">
+                <input type="text" class="otp-field" maxlength="1" oninput="moveOtpFocus(this, 4)" onkeydown="checkOtpBackspace(event, this, 4)">
+                <input type="text" class="otp-field" maxlength="1" oninput="moveOtpFocus(this, 5)" onkeydown="checkOtpBackspace(event, this, 5)">
+                <input type="text" class="otp-field" maxlength="1" oninput="moveOtpFocus(this, 6)" onkeydown="checkOtpBackspace(event, this, 6)">
+            </div>
+
+            <div class="otp-timer">
+                Didn't receive the code? <span id="otp-resend" class="otp-resend-link disabled">Resend OTP (30s)</span>
+            </div>
+
+            <button class="btn-pay-action" id="btn-submit-otp" style="padding: 0.85rem;">
+                Verify & Authorize Payment
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Mom's Kitchen</h3>
+                    <p>123 Home Cooked Ln<br>Foodie City, FC 12345</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                    <p><i class="fas fa-envelope"></i> info@momskitchen.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section qr-code-section">
+                    <h3>Scan & Buy Food</h3>
+                    <div class="qr-container">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https%3A%2F%2Fmomskitchen.com%2Fmenu.html&color=ffa500&bgcolor=222222"
+                            alt="Scan to buy food" class="qr-code">
+                        <p class="qr-text">Scan to order and buy food instantly!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mom's Kitchen. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Link JS -->
+    <script src="script.js"></script>
+    <script>
+        // Inline utility scripts to facilitate seamless OTP field behaviors
+        function moveOtpFocus(input, index) {
+            if (input.value.length === 1 && index < 6) {
+                const nextInput = document.querySelectorAll('.otp-field')[index];
+                if (nextInput) nextInput.focus();
+            }
+        }
+        function checkOtpBackspace(event, input, index) {
+            if (event.key === "Backspace" && input.value.length === 0 && index > 1) {
+                const prevInput = document.querySelectorAll('.otp-field')[index - 2];
+                if (prevInput) {
+                    prevInput.focus();
+                    prevInput.value = "";
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

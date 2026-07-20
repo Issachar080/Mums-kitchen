@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mom's Kitchen - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-utensils"></i> Mom's Kitchen</h1>
+            </div>
+            <nav id="nav-menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="index.html#reservation">Contact</a></li>
+                    <li><a href="index.html#reservation" class="btn-book">Book Table</a></li>
+                </ul>
+            </nav>
+            <div class="cart-info">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <h2>Delicious Home-Cooked Meals</h2>
+                <p>Experience the warmth and flavor of Mom's cooking in every bite</p>
+                <a href="menu.html" class="btn-order">Order Now</a>
+            </div>
+        </section>
+
+        <!-- Today's Special Section -->
+        <section class="today-special">
+            <div class="container">
+                <h2>Today's Special</h2>
+                <div class="special-wrapper" id="special-wrapper"></div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <h2>Why Choose Us</h2>
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-heart"></i>
+                        <h3>Made with Love</h3>
+                        <p>Every dish is prepared with care and passion, just like mom used to make</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-leaf"></i>
+                        <h3>Fresh Ingredients</h3>
+                        <p>We use only the freshest, locally-sourced ingredients for the best taste</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-smile"></i>
+                        <h3>Friendly Service</h3>
+                        <p>Our staff is dedicated to making your dining experience warm and welcoming</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Dishes Section -->
+        <section class="popular-dishes">
+            <div class="container">
+                <h2>Popular Dishes</h2>
+                <div class="popular-carousel">
+                    <button class="carousel-btn carousel-prev" id="popular-prev">‹</button>
+                    <div class="popular-grid-wrapper">
+                        <div class="popular-grid" id="popular-grid"></div>
+                    </div>
+                    <button class="carousel-btn carousel-next" id="popular-next">›</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="reservation" class="reservation">
+            <div class="container">
+                <h2>Book a Table</h2>
+                <form id="reservation-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Number of Guests</label>
+                        <input type="number" id="guests" name="guests" min="1" max="20" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Time</label>
+                        <input type="time" id="time" name="time" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Reserve Table</button>
+                </form>
+                <div id="confirmation" class="confirmation"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Mom's Kitchen</h3>
+                    <p>123 Home Cooked Ln<br>Foodie City, FC 12345</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="index.html#reservation">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                    <p><i class="fas fa-envelope"></i> info@momskitchen.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section qr-code-section">
+                    <h3>Scan & Buy Food</h3>
+                    <div class="qr-container">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https%3A%2F%2Fmomskitchen.com%2Fmenu.html&color=ffa500&bgcolor=222222"
+                            alt="Scan to buy food" class="qr-code">
+                        <p class="qr-text">Scan to order and buy food instantly!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mom's Kitchen. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Dish Modal -->
+    <div id="dish-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <img id="modal-image" src="" alt="">
+                <div class="modal-details">
+                    <h2 id="modal-name"></h2>
+                    <div id="modal-rating" class="dish-rating"></div>
+                    <p id="modal-description"></p>
+                    <div class="modal-price">
+                        <span id="modal-price"></span>
+                    </div>
+                    <button class="btn-add-to-cart" id="modal-add-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content cart-modal-content">
+            <button class="modal-close cart-modal-close">&times;</button>
+            <div class="cart-modal-body">
+                <h2 class="cart-title">Your Cart</h2>
+                <div id="cart-items" class="cart-items"></div>
+                <div class="cart-footer">
+                    <div class="cart-total">
+                        <span>Total:</span>
+                        <span id="cart-total">$0.00</span>
+                    </div>
+                    <div class="cart-actions">
+                        <button id="clear-cart" class="btn-clear-cart">Clear Cart</button>
+                        <button id="checkout-btn" class="btn-checkout">Proceed to Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
